@@ -1,0 +1,18 @@
+# Every 30 minutes: tells owners when a store's computer has stopped reporting (and when it is back), and tidies old records.
+# Lives in the PUBLIC downloads repository, where scheduled GitHub Actions are free. Needs one repository secret there:
+#   SEEKUR_CRON_TOKEN  the same value as SEEKUR_LIC_CRON_TOKEN on the Seekur server (Vercel)
+name: watchdog
+on:
+  schedule:
+    - cron: "*/30 * * * *"
+  workflow_dispatch:
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Ask the server to check every store
+        env:
+          TOKEN: ${{ secrets.SEEKUR_CRON_TOKEN }}
+        run: |
+          if [ -z "$TOKEN" ]; then echo "SEEKUR_CRON_TOKEN isn't set in this repository, so nothing was checked."; exit 1; fi
+          curl -fsS -m 60 -X POST -H "Authorization: Bearer $TOKEN" https://seekur.vercel.app/v1/cron/watchdog

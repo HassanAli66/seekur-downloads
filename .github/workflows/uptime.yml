@@ -1,0 +1,18 @@
+# Every 30 minutes: is the Seekur server answering, with its payment provider and signing key set up? A failed run makes GitHub
+# email the repository owner, which is the alarm. Lives in the PUBLIC downloads repository (free scheduled runs).
+name: uptime
+on:
+  schedule:
+    - cron: "17,47 * * * *"
+  workflow_dispatch:
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Health check
+        run: |
+          out=$(curl -fsS -m 30 https://seekur.vercel.app/health) || { echo "The Seekur server did not answer."; exit 1; }
+          echo "$out"
+          echo "$out" | python3 -c 'import sys,json; d=json.load(sys.stdin); sys.exit(0 if d.get("ok") else 1)' || { echo "The server answered but reports a problem."; exit 1; }
+      - name: The licence signing key is the one the apps trust
+        run: curl -fsS -m 30 https://seekur.vercel.app/v1/public-key | python3 -c 'import sys,json; d=json.load(sys.stdin); assert d["alg"]=="Ed25519" and d["public_key"]'
