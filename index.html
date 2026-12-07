@@ -3,15 +3,17 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Seekur · Spot shoplifting on the cameras you already have</title>
-<meta name="description" content="Seekur watches your store cameras, spots someone hiding an item and sends the clip to your phone. One tap confirms it and sounds the alarm. Native app for Windows, macOS and Linux.">
+<title>Seekur · Spot suspicious behavior while it happens</title>
+<meta name="description" content="Seekur watches the cameras you already have and points out movements that look like someone hiding an item, so you know where to look. Free, no account. For Windows.">
 <meta name="theme-color" content="#0C2B26">
 <link rel="icon" type="image/svg+xml" href="favicon.svg">
 <link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Manrope:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+Arabic:wght@400;600;700&family=Instrument+Serif:ital@0;1&family=Manrope:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap">
+<script>/* pick the language before the page shows, so it doesn't flash in English */(function(){try{var L=["en","ar","es","fr"],q=new URLSearchParams(location.search).get("lang"),s=null;try{s=localStorage.getItem("seekur-lang")}catch(e){}var n=(navigator.language||"en").slice(0,2).toLowerCase(),l=L.indexOf(q)>=0?q:L.indexOf(s)>=0?s:L.indexOf(n)>=0?n:"en";if(l!=="en"){var h=document.documentElement;h.lang=l;h.dir=l==="ar"?"rtl":"ltr";h.classList.add("i18n-wait");setTimeout(function(){h.classList.remove("i18n-wait")},2500)}}catch(e){}})();</script>
 <style>
+.i18n-wait body{visibility:hidden}
 /* Seekur identity, direction D "Frame + Keyhole". Same tokens as the desktop app. */
 :root{
   --green:#0C2B26; --green-2:#123A33; --green-3:#174740; --green-line:#1E4A42; --green-deep:#081C19;
@@ -155,15 +157,8 @@ section{padding-block:104px}
 .channels{display:flex;flex-wrap:wrap;gap:8px;margin-top:22px}
 .channels span{font-size:13.5px;font-weight:600;padding:7px 12px;border-radius:999px;border:1px solid var(--line-2);color:var(--text)}
 
-/* Accuracy */
 .tint{background:var(--surface);border-block:1px solid var(--rule)}
-.stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border-top:1px solid var(--rule)}
-@media (max-width:760px){.stats{grid-template-columns:minmax(0,1fr)}}
-.stat{padding:28px 28px 30px 0;display:grid;gap:8px;border-bottom:1px solid var(--rule)}
-.stat + .stat{padding-left:28px;border-left:1px solid var(--rule)}
 @media (max-width:760px){.stat + .stat{padding-left:0;border-left:0}}
-.stat b{font-family:var(--display);font-weight:400;font-size:clamp(56px,7vw,84px);line-height:1;letter-spacing:-.02em}
-.stat p{color:var(--text-sub);max-width:34ch}
 .table-wrap{overflow-x:auto;margin-top:40px}
 .specs td:first-child{font-weight:600}
 .spec-note{color:var(--text-sub);font-size:14.5px;margin-top:18px;max-width:80ch}
@@ -171,36 +166,7 @@ table{width:100%;border-collapse:collapse;font-size:15px;min-width:560px}
 th,td{text-align:left;padding:14px 16px 14px 0;border-bottom:1px solid var(--rule)}
 th{font-family:var(--mono);font-weight:500;font-size:11.5px;letter-spacing:.1em;text-transform:uppercase;color:var(--text-sub)}
 td{font-variant-numeric:tabular-nums}
-.clips{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px;margin-top:56px}
-@media (max-width:900px){.clips{grid-template-columns:minmax(0,1fr)}}
-.clip{display:grid;gap:12px;align-content:start}
-.clip video{width:100%;aspect-ratio:4/3;border-radius:12px;background:#05120F;object-fit:cover}
-.tag{justify-self:start;font-family:var(--mono);font-size:11px;letter-spacing:.1em;text-transform:uppercase;padding:4px 9px;border-radius:999px}
-.tag.ok{background:rgba(46,156,127,.14);color:var(--lens-deep)}
-.tag.quiet{background:rgba(125,149,143,.16);color:var(--text-sub)}
-.tag.miss{background:rgba(209,58,63,.12);color:var(--alarm)}
-@media (prefers-color-scheme: dark){.tag.ok{color:var(--lens)}.tag.miss{color:#F0646A}}
-.clip p{color:var(--text-sub);font-size:15px}
-.method{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:56px;margin-top:64px}
-@media (max-width:900px){.method{grid-template-columns:minmax(0,1fr);gap:32px}}
-.method ul{margin:14px 0 0;padding-left:20px;display:grid;gap:10px;color:var(--text-sub)}
-.method b{color:var(--text)}
-.credit{margin-top:40px;font-size:13px;color:var(--faint)}
 
-/* Learning */
-.learn{background:var(--green);color:var(--on-green)}
-.learn .eyebrow{color:var(--brass)}
-.learn .lede{color:var(--on-green-sub)}
-.loop{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:0;margin-top:56px;border-top:1px solid var(--green-line)}
-@media (max-width:900px){.loop{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}}
-@media (max-width:560px){.loop{grid-template-columns:minmax(0,1fr)}}
-.loop div{padding:26px 24px 8px 0;display:grid;gap:10px;align-content:start}
-.loop .n{font-family:var(--mono);font-size:12px;letter-spacing:.12em;color:var(--brass)}
-.loop p{color:var(--on-green-sub);font-size:15px}
-.teach{margin-top:48px;padding-top:28px;border-top:1px solid var(--green-line);max-width:70ch}
-.teach h3{font-family:var(--display);font-weight:400;font-size:28px;color:var(--on-green)}
-.teach p{color:var(--on-green-sub);margin-top:10px}
-.teach b{color:var(--on-green)}
 .step h3{font-size:19px}
 .duo{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px;margin-top:20px}
 @media (max-width:760px){.duo{grid-template-columns:minmax(0,1fr)}}
@@ -208,12 +174,6 @@ td{font-variant-numeric:tabular-nums}
 .duo .card li{padding-left:22px;position:relative}
 .duo .card li::before{content:"";position:absolute;left:2px;top:.62em;width:8px;height:8px;border-radius:50%;background:var(--accent)}
 .duo .card.no li::before{background:var(--alarm)}
-.remember{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:0;margin-top:44px;border-top:1px solid var(--green-line)}
-@media (max-width:900px){.remember{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}}
-@media (max-width:560px){.remember{grid-template-columns:minmax(0,1fr)}}
-.remember div{padding:24px 24px 8px 0;display:grid;gap:10px;align-content:start}
-.remember h3{font-size:18px}
-.remember p{color:var(--on-green-sub);font-size:15px}
 .soon{display:inline-block;font-family:var(--mono);font-size:11px;letter-spacing:.1em;text-transform:uppercase;padding:4px 9px;border-radius:999px;background:rgba(210,174,109,.16);color:var(--brass)}
 
 /* Privacy */
@@ -224,18 +184,6 @@ td{font-variant-numeric:tabular-nums}
 .card svg{width:26px;height:26px;color:var(--accent)}
 
 
-/* Pricing */
-.plans{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px;max-width:860px}
-@media (max-width:760px){.plans{grid-template-columns:minmax(0,1fr)}}
-.plan{background:var(--surface);border:1px solid var(--rule);border-radius:18px;padding:28px;display:grid;gap:14px;align-content:start}
-.plan.plus{border-color:var(--accent);border-width:1.5px}
-.plan .price{font-family:var(--display);font-size:56px;line-height:1}
-.plan .per{color:var(--text-sub);font-size:14px}
-.plan ul{margin:0;padding:0;list-style:none;display:grid;gap:10px}
-.plan li{display:grid;grid-template-columns:20px 1fr;gap:10px;color:var(--text-sub);font-size:15px}
-.plan li svg{width:20px;height:20px;color:var(--accent);margin-top:2px}
-.plan li b{color:var(--text)}
-.trial-note{margin-top:22px;color:var(--text-sub);font-size:15px;max-width:70ch}
 
 /* Download */
 .dl{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
@@ -271,9 +219,39 @@ footer .wrap{display:grid;grid-template-columns:auto 1fr;gap:40px;align-items:st
 footer .brand{color:var(--on-green)}
 footer p + p{margin-top:8px}
 footer a{color:var(--on-green)}
+
+/* Language switch */
+.langs{display:flex;gap:2px;font:500 12px var(--mono);letter-spacing:.06em}
+.langs a{padding:6px 7px;border-radius:7px;text-decoration:none;color:var(--on-green-sub)}
+.langs a:hover{color:var(--on-green)}
+.langs a[aria-current="true"]{color:var(--on-green);background:rgba(238,243,239,.1)}
+.expect .card h3{font-size:19px}
+.mock .cam .box small,.note .thumb span{font-family:var(--mono)}
+.note .thumb{background:#05120F;position:relative}
+.note .thumb b{position:absolute;width:12px;height:12px;border:2px solid #EEF3EF}
+.note .thumb b:nth-of-type(1){left:38%;top:22%;border-right:0;border-bottom:0}
+.note .thumb b:nth-of-type(2){left:58%;top:22%;border-left:0;border-bottom:0;border-color:var(--brass)}
+.note .thumb b:nth-of-type(3){left:38%;top:70%;border-right:0;border-top:0}
+.note .thumb b:nth-of-type(4){left:58%;top:70%;border-left:0;border-top:0}
+.note .open{font-size:12.5px;font-weight:700;color:var(--green)}
+/* Right to left (Arabic) */
+[dir="rtl"] body{font-family:"Noto Sans Arabic","Segoe UI",Tahoma,var(--ui)}
+[dir="rtl"] h1,[dir="rtl"] h2,[dir="rtl"] .brand span{letter-spacing:0}
+[dir="rtl"] .eyebrow,[dir="rtl"] .status,[dir="rtl"] .step .n,[dir="rtl"] th,[dir="rtl"] .mock *{letter-spacing:0}
+[dir="rtl"] .mock{text-align:right}
+[dir="rtl"] .mock .rail{border-right:0;border-left:1px solid var(--green-line)}
+[dir="rtl"] .mock .side{border-left:0;border-right:1px solid var(--green-line)}
+[dir="rtl"] th,[dir="rtl"] td{text-align:right;padding:14px 0 14px 16px}
+[dir="rtl"] .duo .card li{padding-left:0;padding-right:22px}
+[dir="rtl"] .duo .card li::before{left:auto;right:2px}
+[dir="rtl"] .faq summary{padding:22px 0 22px 40px}
+[dir="rtl"] .faq summary::after{right:auto;left:6px}
+[dir="rtl"] .note .h time{margin-left:0;margin-right:auto}
+[dir="rtl"] .shot figcaption{right:auto;left:20px}
+[dir="rtl"] .first-run code,[dir="rtl"] .dl-note code{direction:ltr;unicode-bidi:embed}
 </style>
 </head>
-<body>
+<body data-title="meta.title">
 
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
   <defs>
@@ -295,46 +273,46 @@ footer a{color:var(--on-green)}
 
 <header class="top">
   <div class="wrap">
-    <a class="brand" href="#" aria-label="Seekur home"><svg aria-hidden="true"><use href="#mark"/></svg><span>Seekur</span></a>
+    <a class="brand" href="#" aria-label="Seekur"><svg aria-hidden="true"><use href="#mark"/></svg><span>Seekur</span></a>
     <nav class="nav" aria-label="Main">
-      <a href="#how">How it works</a>
-      <a href="#accuracy">Accuracy</a>
-      <a href="#privacy">Privacy</a>
-      <a href="#pricing">Pricing</a>
-      <a href="#specs">Specs</a>
-      <a class="btn btn-brass" href="#download">Download</a>
+      <a href="#how" data-t="nav.how">How it works</a>
+      <a href="#expect" data-t="nav.expect">What to expect</a>
+      <a href="#privacy" data-t="nav.privacy">Privacy</a>
+      <a href="#specs" data-t="nav.specs">Specs</a>
+      <span class="langs" aria-label="Language"><a href="?lang=en" hreflang="en" data-lang="en">EN</a><a href="?lang=ar" hreflang="ar" data-lang="ar">ع</a><a href="?lang=es" hreflang="es" data-lang="es">ES</a><a href="?lang=fr" hreflang="fr" data-lang="fr">FR</a></span>
+      <a class="btn btn-brass" href="#download" data-t="nav.download">Download</a>
     </nav>
   </div>
 </header>
 
 <section class="hero">
   <div class="wrap">
-    <p class="eyebrow">Theft detection for stores</p>
-    <h1>Spot shoplifting <em>while it happens.</em></h1>
-    <p class="lede">Seekur watches the cameras you already have. When someone hides an item, a snapshot is on your phone in seconds. One tap confirms it and sounds the alarm.</p>
+    <p class="eyebrow" data-t="hero.eyebrow">A second pair of eyes for store cameras</p>
+    <h1 data-t="hero.h1">Spot suspicious behavior <em>while it happens.</em></h1>
+    <p class="lede" data-t="hero.lede">Seekur watches the cameras you already have and points out movements that look like someone hiding an item, so you know where to look. It doesn’t accuse anyone: you look, and you decide.</p>
     <div class="ctas">
-      <a class="btn btn-brass" href="#how">See how it works</a>
-      <a class="btn btn-line" href="#accuracy">See the honest numbers</a>
+      <a class="btn btn-brass" href="#download" data-t="hero.cta1">Download for Windows</a>
+      <a class="btn btn-line" href="#how" data-t="hero.cta2">See how it works</a>
     </div>
-    <p class="status"><i></i>FOR WINDOWS, MACOS AND LINUX · FREE 14-DAY TRIAL</p>
+    <p class="status"><i></i><span data-t="hero.status">FREE · NO ACCOUNT · WINDOWS NOW, MAC AND LINUX COMING SOON</span></p>
 
     <figure class="shot">
-      <figcaption>THE SEEKUR APP · ILLUSTRATION, NO REAL FOOTAGE</figcaption>
+      <figcaption data-t="mock.caption">THE SEEKUR APP · ILLUSTRATION, NO REAL FOOTAGE</figcaption>
       <div class="corners" aria-hidden="true"><span class="tl"></span><span class="tr"></span></div>
       <div class="frame">
         <div class="bar" aria-hidden="true"><b></b><b></b><b></b></div>
-        <div class="mock" role="img" aria-label="An illustration of the Seekur app: a wall of four camera feeds shown as black placeholders, one with a detection frame around a person, and a panel of alerts waiting for Confirm theft or Dismiss.">
+        <div class="mock" role="img" data-t-aria="mock.aria" aria-label="An illustration of the Seekur app: four camera feeds shown as black placeholders, one with a frame around a person, and a panel of alerts waiting to be checked.">
           <div class="rail" aria-hidden="true"><i class="on"></i><i></i><i></i><i></i></div>
           <div class="wall" aria-hidden="true">
-            <div class="cam hot"><span>AISLE 3 · LIVE</span><em>0.94</em><div class="box"><small>POSSIBLE CONCEALMENT</small><b></b><b></b><b></b><b></b></div></div>
-            <div class="cam"><span>ENTRANCE · LIVE</span></div>
-            <div class="cam"><span>CHECKOUT · LIVE</span></div>
-            <div class="cam"><span>STOCK ROOM · LIVE</span></div>
+            <div class="cam hot"><span data-t="mock.aisle">AISLE 3 · LIVE</span><div class="box"><small data-t="mock.look">WORTH A LOOK</small><b></b><b></b><b></b><b></b></div></div>
+            <div class="cam"><span data-t="mock.entrance">ENTRANCE · LIVE</span></div>
+            <div class="cam"><span data-t="mock.checkout">CHECKOUT · LIVE</span></div>
+            <div class="cam"><span data-t="mock.stock">STOCK ROOM · LIVE</span></div>
           </div>
           <div class="side" aria-hidden="true">
-            <h4>Needs review</h4>
-            <div class="al"><div class="th"></div><strong>Possible concealment · Aisle 3</strong><p>A hand went into a bag. The movement looks like hiding an item.</p><div class="b"><span>Confirm theft</span><span>Dismiss</span></div></div>
-            <div class="al done"><div class="th"></div><strong>Dismissed · Entrance</strong><p>Checked by you. This camera learns from it.</p></div>
+            <h4 data-t="mock.review">Needs review</h4>
+            <div class="al"><div class="th"></div><strong data-t="mock.al.t">Suspicious movement · Aisle 3</strong><p data-t="mock.al.p">Their right hand went into a bag. This movement can look like hiding an item: worth a look.</p><div class="b"><span data-t="mock.confirm">Confirm</span><span data-t="mock.dismiss">Dismiss</span></div></div>
+            <div class="al done"><div class="th"></div><strong data-t="mock.done.t">Dismissed · Entrance</strong><p data-t="mock.done.p">Checked by you: nothing there.</p></div>
           </div>
         </div>
       </div>
@@ -345,70 +323,70 @@ footer a{color:var(--on-green)}
 <section id="how">
   <div class="wrap">
     <div class="sec-head">
-      <p class="eyebrow">How it works</p>
-      <h2>It watches. You decide. Then it gets to know your shop.</h2>
-      <p class="lede">Seekur turns the cameras you already have into a second pair of eyes. Here is what happens, from the day you install it.</p>
+      <p class="eyebrow" data-t="how.eyebrow">How it works</p>
+      <h2 data-t="how.h2">It points. You decide.</h2>
+      <p class="lede" data-t="how.lede">Seekur turns the cameras you already have into a second pair of eyes. Here is what happens, from the day you install it.</p>
     </div>
     <div class="flow">
-      <div class="step"><span class="n">01 · SET UP</span><h3>Four short steps to start</h3><p>Make an account, let Seekur look at your computer, add a camera (or try the demo video first), and connect your phone. Seekur tells you how many cameras your computer can watch.</p></div>
-      <div class="step"><span class="n">02 · WATCH</span><h3>It watches your cameras</h3><p>Seekur runs on a computer in your shop and looks at the video from each camera, all day. The video stays on that computer.</p></div>
-      <div class="step"><span class="n">03 · SPOT</span><h3>It notices someone hiding something</h3><p>It follows how people move and where their hands go. When a hand takes an item and then goes into a bag or clothing in a way that looks like hiding it, Seekur raises a flag.</p></div>
-      <div class="step"><span class="n">04 · ALERT</span><h3>You get a message with a picture</h3><p>A snapshot with the person framed lands on your phone, with two buttons: Confirm theft and Dismiss. The short video clip waits in the app. Nobody is accused automatically.</p></div>
-      <div class="step alarm"><span class="n">05 · ACT</span><h3>You decide</h3><p>Confirm, and the alarm sounds in the shop. Dismiss, and nothing happens, except that Seekur now knows that was a false alarm.</p></div>
-      <div class="step"><span class="n">06 · LEARN</span><h3>Each camera gets to know its own view</h3><p>Every Confirm and Dismiss teaches that one camera what is normal at that spot, so it can stop raising the same false alarm. You can also teach it yourself with your own clips.</p></div>
+      <div class="step"><span class="n" data-t="s1.n">01 · SET UP</span><h3 data-t="s1.h">Four short steps, no account</h3><p data-t="s1.p">Choose your language, let Seekur check your computer, add a camera (or try the demo video first), and connect your phone. Seekur tells you how many cameras your computer can watch.</p></div>
+      <div class="step"><span class="n" data-t="s2.n">02 · WATCH</span><h3 data-t="s2.h">It watches your cameras</h3><p data-t="s2.p">Seekur runs on a computer in your shop and looks at the video from each camera, all day. The video stays on that computer.</p></div>
+      <div class="step"><span class="n" data-t="s3.n">03 · POINT OUT</span><h3 data-t="s3.h">It notices movements worth a look</h3><p data-t="s3.p">It follows how people move and where their hands go. When a movement looks like someone hiding an item in a bag or clothing, Seekur flags it. Many flagged movements turn out to be harmless.</p></div>
+      <div class="step"><span class="n" data-t="s4.n">04 · ALERT</span><h3 data-t="s4.h">You get a message with a picture</h3><p data-t="s4.p">A snapshot of the moment, with the person framed, lands on your phone. The short clip waits in the Seekur app. Nobody is accused automatically.</p></div>
+      <div class="step alarm"><span class="n" data-t="s5.n">05 · DECIDE</span><h3 data-t="s5.h">You look, and you decide</h3><p data-t="s5.p">Confirm the alert in the Seekur app and the alarm sounds in the shop. Dismiss it and nothing happens.</p></div>
+      <div class="step"><span class="n" data-t="s6.n">06 · MORE</span><h3 data-t="s6.h">Other detections, if you want them</h3><p data-t="s6.p">Switch them on per camera: anyone staying in a restricted area you draw, anyone in the shop after closing time, and someone who may have fallen.</p></div>
     </div>
 
     <div class="duo">
       <div class="card">
-        <h3>What Seekur looks at</h3>
+        <h3 data-t="duo.yes.h">What Seekur looks at</h3>
         <ul>
-          <li>How people move, and where their hands go</li>
-          <li>Bags, and items people pick up</li>
-          <li>With the Plus plan: anyone in a restricted area you draw, people in the shop after closing time, and someone lying on the floor</li>
+          <li data-t="duo.yes.1">How people move, and where their hands go</li>
+          <li data-t="duo.yes.2">Bags, and items people pick up</li>
+          <li data-t="duo.yes.3">Where people’s feet are, for the restricted areas you draw</li>
         </ul>
       </div>
       <div class="card no">
-        <h3>What Seekur never does</h3>
+        <h3 data-t="duo.no.h">What Seekur never does</h3>
         <ul>
-          <li>Recognise faces, or work out who anyone is</li>
-          <li>Send your camera video anywhere</li>
-          <li>Sound the alarm on its own: a person always confirms first</li>
-          <li>Record your cameras around the clock: your own recorder does that</li>
+          <li data-t="duo.no.1">Recognise faces, or work out who anyone is</li>
+          <li data-t="duo.no.2">Send your camera video anywhere</li>
+          <li data-t="duo.no.3">Decide that someone stole something, or sound the alarm on its own: a person always confirms first</li>
+          <li data-t="duo.no.4">Record your cameras around the clock: your own recorder does that</li>
         </ul>
       </div>
     </div>
 
     <div class="card" style="margin-top:20px">
-      <h3>It looks after itself, and tells you when something goes wrong</h3>
-      <p>Checking a camera takes real computing power, so Seekur measures what your computer can do while it runs. It watches as many cameras as the computer can manage at full speed, in the order you choose, and keeps showing the rest live. If your computer has a graphics chip that would help, Seekur tests it first and only uses it if it gives the same answers and is clearly faster. If anything stops working, Seekur quietly goes back to the processor and tells you.</p>
-      <p style="margin-top:12px">It also keeps the computer from falling asleep while it watches, and sends a message to your phone when a camera goes offline, is covered, freezes or is moved. And if the whole computer stops reporting, our server messages you too, so a silent failure doesn't go unnoticed.</p>
+      <h3 data-t="care.h">It looks after itself, and tells you when something goes wrong</h3>
+      <p data-t="care.p1">Checking a camera takes real computing power, so Seekur measures what your computer can do while it runs. It watches as many cameras as the computer can manage at full speed, in the order you choose, and keeps showing the rest live. If your computer has a graphics chip that would help, Seekur tests it first and only uses it if it gives the same answers and is clearly faster. If anything stops working, Seekur goes back to the processor and tells you.</p>
+      <p style="margin-top:12px" data-t="care.p2">It also keeps the computer from falling asleep while it watches, and sends a message to your phone when a camera goes offline, is covered, freezes or is moved.</p>
     </div>
 
     <div class="pair">
       <div>
-        <p class="eyebrow">Phone alerts</p>
-        <h2 style="margin-top:14px">No new app on your phone.</h2>
-        <p class="lede" style="margin-top:18px">Alerts arrive through apps you can install for free in a minute. Seekur walks you through each one, step by step, and you can use more than one.</p>
-        <div class="channels"><span>ntfy</span><span>Telegram</span><span>Email</span><span>Pushover</span><span>Discord</span></div>
+        <p class="eyebrow" data-t="ph.eyebrow">Phone alerts</p>
+        <h2 style="margin-top:14px" data-t="ph.h2">No new app on your phone.</h2>
+        <p class="lede" style="margin-top:18px" data-t="ph.lede">Alerts arrive through apps you can install for free in a minute. Seekur walks you through each one, step by step, and you can use more than one.</p>
+        <div class="channels"><span>ntfy</span><span data-t="ph.email">Email</span><span>Pushover</span><span>Discord</span></div>
         <ul class="points">
-          <li><svg aria-hidden="true"><use href="#i-check"/></svg><span><b>Snapshot included.</b> See who and where before you decide.</span></li>
-          <li><svg aria-hidden="true"><use href="#i-check"/></svg><span><b>Reach more than one person.</b> Several email addresses, a shared Telegram group or a staff Discord channel.</span></li>
-          <li><svg aria-hidden="true"><use href="#i-check"/></svg><span><b>Alarm on confirm.</b> The store computer's speakers, or a siren on a smart plug.</span></li>
+          <li><svg aria-hidden="true"><use href="#i-check"/></svg><span data-t="ph.pt1"><b>Snapshot included.</b> See where to look before you go and check.</span></li>
+          <li><svg aria-hidden="true"><use href="#i-check"/></svg><span data-t="ph.pt2"><b>Reach more than one person.</b> Several email addresses or a staff Discord channel, each with the alerts and hours you choose.</span></li>
+          <li><svg aria-hidden="true"><use href="#i-check"/></svg><span data-t="ph.pt3"><b>Alarm on confirm.</b> Confirm an alert in the Seekur app, and the store computer’s speakers or a siren on a smart plug sound.</span></li>
         </ul>
       </div>
-      <div class="phone" aria-label="Example phone alert">
+      <div class="phone" data-t-aria="ph.aria" aria-label="Example phone alert">
         <div class="screen">
           <div class="clock">14:32</div>
           <div class="note">
-            <div class="h"><svg viewBox="0 0 64 64" aria-hidden="true"><rect width="64" height="64" rx="14" fill="#0C2B26"/><use href="#mark" x="8" y="8" width="48" height="48"/></svg>SEEKUR<time>now</time></div>
-            <strong>Possible concealment · Aisle 3</strong>
-            <p>A person moved an item from the shelf into a bag.</p>
-            <div class="thumb"><img src="demo/caught.jpg" alt="" loading="lazy"></div>
-            <div class="acts"><span>Confirm theft</span><span>Dismiss</span></div>
+            <div class="h"><svg viewBox="0 0 64 64" aria-hidden="true"><rect width="64" height="64" rx="14" fill="#0C2B26"/><use href="#mark" x="8" y="8" width="48" height="48"/></svg>SEEKUR<time data-t="ph.now">now</time></div>
+            <strong data-t="ph.n.t">Suspicious movement · Aisle 3</strong>
+            <p data-t="ph.n.p">Their right hand went into a bag. This movement can look like hiding an item: worth a look.</p>
+            <div class="thumb" aria-hidden="true"><b></b><b></b><b></b><b></b></div>
+            <p class="open" data-t="ph.n.open">Have a look. Confirming it in Seekur sounds the alarm.</p>
           </div>
           <div class="note dim">
-            <div class="h"><svg viewBox="0 0 64 64" aria-hidden="true"><rect width="64" height="64" rx="14" fill="#0C2B26"/><use href="#mark" x="8" y="8" width="48" height="48"/></svg>SEEKUR<time>1h ago</time></div>
-            <strong>Dismissed · Entrance</strong>
+            <div class="h"><svg viewBox="0 0 64 64" aria-hidden="true"><rect width="64" height="64" rx="14" fill="#0C2B26"/><use href="#mark" x="8" y="8" width="48" height="48"/></svg>SEEKUR<time data-t="ph.ago">1h ago</time></div>
+            <strong data-t="ph.n2">Back door looks covered or blank</strong>
           </div>
         </div>
       </div>
@@ -416,96 +394,17 @@ footer a{color:var(--on-green)}
   </div>
 </section>
 
-<section id="accuracy" class="tint">
+<section id="expect" class="tint expect">
   <div class="wrap">
     <div class="sec-head">
-      <p class="eyebrow">Accuracy</p>
-      <h2>Honest numbers, measured the hard way.</h2>
-      <p class="lede">Spotting someone hiding an item is the hardest thing you can ask of a camera. So we measured it on real video instead of making promises.</p>
+      <p class="eyebrow" data-t="ex.eyebrow">What to expect</p>
+      <h2 data-t="ex.h2">A pointer, not a judge.</h2>
+      <p class="lede" data-t="ex.lede">Spotting someone hiding an item is one of the hardest things you can ask of a camera, and every shop looks different. So here is plainly what Seekur is, and what it isn’t.</p>
     </div>
-
-    <div class="stats">
-      <div class="stat"><b>93%</b><p>of alerts were real thefts, so your staff rarely chase a false alarm.</p></div>
-      <div class="stat"><b>3.5%</b><p>of normal shopping clips raised an alert: people browsing, holding products, using phones.</p></div>
-      <div class="stat"><b>46%</b><p>of staged thefts were caught on the default setting. About half. This is the built-in model, before any learning on your own cameras.</p></div>
-    </div>
-
-    <div class="table-wrap">
-      <table>
-        <thead><tr><th>Sensitivity</th><th>Thefts caught</th><th>Normal clips with an alert</th><th>Alerts that were real</th></tr></thead>
-        <tbody>
-          <tr><td><b>Medium</b> (default)</td><td>42 of 92 · 46%</td><td>3 of 85 · 3.5%</td><td>93%</td></tr>
-          <tr><td><b>High</b></td><td>51 of 92 · 55%</td><td>8 of 85 · 9%</td><td>86%</td></tr>
-        </tbody>
-      </table>
-    </div>
-
-    <div class="clips">
-      <div class="clip">
-        <video src="demo/caught.mp4" poster="demo/caught.jpg" muted loop playsinline controls preload="none"></video>
-        <span class="tag ok">Caught</span>
-        <h3>Item into a backpack</h3>
-        <p>The hand moves from the table to the bag held at the body. The alert goes out 4 seconds into the clip.</p>
-      </div>
-      <div class="clip">
-        <video src="demo/normal.mp4" poster="demo/normal.jpg" muted loop playsinline controls preload="none"></video>
-        <span class="tag quiet">Correctly quiet</span>
-        <h3>Browsing and handling products</h3>
-        <p>Picking items up and looking at them for the whole clip: no alert. This is what keeps false alarms rare.</p>
-      </div>
-      <div class="clip">
-        <video src="demo/missed.mp4" poster="demo/missed.jpg" muted loop playsinline controls preload="none"></video>
-        <span class="tag miss">Missed</span>
-        <h3>A small, quick pocket move</h3>
-        <p>Side-on and close to the table, the hand barely leaves the body. Moves like this are what it still misses most.</p>
-      </div>
-    </div>
-
-    <div class="method">
-      <div>
-        <h3>How we measured it</h3>
-        <ul>
-          <li><b>177 video clips</b> of staged shoplifting and normal shopping, from a public research dataset.</li>
-          <li>Every clip was judged by a model that had never seen it (5-fold cross-validation), so memorising can't flatter the numbers.</li>
-          <li>Measured through the same detection code the store runs, safety checks included.</li>
-        </ul>
-      </div>
-      <div>
-        <h3>What it means for you</h3>
-        <ul>
-          <li>Treat alerts as a <b>second pair of eyes</b>, not a guarantee.</li>
-          <li>The clips were filmed in a room set up like a shop. <b>Real stores are harder</b>: crowds, shelves in the way, ceiling cameras.</li>
-          <li>These figures are for the built-in model, before it learns anything from your cameras. Your own store will differ.</li>
-        </ul>
-      </div>
-    </div>
-    <p class="credit">Clips: Shoplifting Dataset (2022), CV Laboratory MNNIT Allahabad (Ansari &amp; Singh), <a href="https://doi.org/10.17632/r3yjf35hzr.1">doi:10.17632/r3yjf35hzr.1</a>, CC BY 4.0. Edited by Seekur: faces blurred, overlay and labels added.</p>
-  </div>
-</section>
-
-<section class="learn">
-  <div class="wrap">
-    <div class="sec-head">
-      <p class="eyebrow">Gets better over time</p>
-      <h2>It learns your store, camera by camera.</h2>
-      <p class="lede">Taking a phone off a table and pocketing it is theft in a phone shop and an ordinary moment in a café. So Seekur doesn't mix stores: every camera learns only from what <i>you</i> confirm or dismiss on that camera, on your own computer.</p>
-      <p><span class="soon">On your computer · nothing is shared with other stores</span></p>
-    </div>
-    <div class="loop">
-      <div><span class="n">01</span><h3>You decide</h3><p>Confirm or dismiss an alert as usual. That's the only thing you do.</p></div>
-      <div><span class="n">02</span><h3>The computer keeps the clip</h3><p>Seekur doesn't record everything: your recorder does that. It keeps only the clip of each alert and your answer, for 1, 3 or 7 days, as you choose. What the camera learns from your answers is kept as a small record of body points, with no video, for up to 90 days.</p></div>
-      <div><span class="n">03</span><h3>The camera tries to improve</h3><p>About once a day, a camera with enough decisions (around 16) trains a new version of itself in the background.</p></div>
-      <div><span class="n">04</span><h3>It has to win to stay</h3><p>The new version is tested on decisions it never trained on. It replaces the old one, silently and without a restart, only if it does better and catches no fewer thefts.</p></div>
-    </div>
-    <div class="remember">
-      <div><h3>A new camera next to an old one</h3><p>Start it from a copy of what the old camera learned, then it keeps learning its own view. Seekur checks that the copy fits, and goes back to the built-in start if it doesn't.</p></div>
-      <div><h3>Removed a camera?</h3><p>What it learned is kept for 90 days, so a replacement camera can take it over. After that it is deleted.</p></div>
-      <div><h3>Not happy with it?</h3><p>Press "Start over" on any camera to wipe what it learned and begin again.</p></div>
-      <div><h3>Nothing to hide</h3><p>Settings shows what each camera has learned, in plain words, and what it is still waiting for.</p></div>
-    </div>
-    <div class="teach">
-      <h3>Or teach it faster yourself.</h3>
-      <p>Add your own clips from a camera and tag each one as <b>theft</b> or <b>normal</b>. Show it the staff putting a phone in a pocket, or a customer taking their own keys, and tell it those are fine. Seekur reads the body movement in each clip, keeps only that (never the video), and starts learning straight away instead of waiting for the daily check.</p>
+    <div class="grid3">
+      <div class="card"><h3 data-t="ex.1.h">It will miss some thefts</h3><p data-t="ex.1.p">A quick move close to the body, a hand out of view or a crowded aisle can slip past. Seekur adds a pair of eyes. It doesn’t replace your staff, your recorder or your other security.</p></div>
+      <div class="card"><h3 data-t="ex.2.h">It will flag harmless moments</h3><p data-t="ex.2.p">Putting away your own phone or keys can look just like hiding an item. That’s why an alert only says where to look, and why nothing happens until you confirm.</p></div>
+      <div class="card"><h3 data-t="ex.3.h">You set how eager it is</h3><p data-t="ex.3.p">Choose low, medium or high sensitivity for the store, or for each camera. Start in practice mode: alerts stay in the app until you know how often they are worth it.</p></div>
     </div>
   </div>
 </section>
@@ -513,164 +412,97 @@ footer a{color:var(--on-green)}
 <section id="privacy">
   <div class="wrap">
     <div class="sec-head">
-      <p class="eyebrow">Privacy</p>
-      <h2>Smart, without being creepy.</h2>
+      <p class="eyebrow" data-t="pr.eyebrow">Privacy</p>
+      <h2 data-t="pr.h2">Smart, without being creepy.</h2>
     </div>
     <div class="grid3">
-      <div class="card"><svg aria-hidden="true"><use href="#i-home"/></svg><h3>Video stays in your store</h3><p>Live video is analysed on your own computer and never uploaded. Seekur keeps only the clips of alerts, for as long as you choose, and learns from them there. What it learns is kept as a small record of body points, with no video, for up to 90 days. Passwords are stored encrypted. Alert snapshots go to the phone apps you connect, and you can switch the picture off for any of them.</p></div>
-      <div class="card"><svg aria-hidden="true"><use href="#i-scan"/></svg><h3>No face recognition</h3><p>Seekur reads body movement and bags, never faces. It doesn't know who anyone is, and doesn't try.</p></div>
-      <div class="card"><svg aria-hidden="true"><use href="#i-confirm"/></svg><h3>A person decides</h3><p>Every alert is a "please check this". Nothing is escalated and no alarm sounds until someone confirms.</p></div>
+      <div class="card"><svg aria-hidden="true"><use href="#i-home"/></svg><h3 data-t="pr.1.h">Video stays in your store</h3><p data-t="pr.1.p">Live video is analysed on your own computer and never uploaded. Seekur keeps only the clips of alerts, for 1, 3 or 7 days as you choose. Passwords are stored encrypted. Alert snapshots go only to the phone apps you connect, and you can switch the picture off for any of them.</p></div>
+      <div class="card"><svg aria-hidden="true"><use href="#i-scan"/></svg><h3 data-t="pr.2.h">No face recognition</h3><p data-t="pr.2.p">Seekur reads body movement and bags, never faces. It doesn’t know who anyone is, and doesn’t try.</p></div>
+      <div class="card"><svg aria-hidden="true"><use href="#i-confirm"/></svg><h3 data-t="pr.3.h">No account, nothing sent to us</h3><p data-t="pr.3.p">There is nothing to sign up for, and no Seekur server holding your cameras, alerts or details. The only thing Seekur asks the internet for itself is whether a new version is out.</p></div>
     </div>
-  </div>
-</section>
-
-<section id="pricing">
-  <div class="wrap">
-    <div class="sec-head">
-      <p class="eyebrow">Pricing</p>
-      <h2>Pay per camera. Start with a free trial.</h2>
-    </div>
-    <div class="plans">
-      <div class="plan">
-        <h3>Core</h3>
-        <div><span class="price">$6</span></div>
-        <p class="per">per camera, per month</p>
-        <ul>
-          <li><svg aria-hidden="true"><use href="#i-check"/></svg><span><b>Theft detection</b> on every camera</span></li>
-          <li><svg aria-hidden="true"><use href="#i-check"/></svg><span>Phone alerts with <b>Confirm and Dismiss</b></span></li>
-          <li><svg aria-hidden="true"><use href="#i-check"/></svg><span>The <b>alarm</b>: speakers or a smart plug</span></li>
-          <li><svg aria-hidden="true"><use href="#i-check"/></svg><span><b>Learns each camera</b> from your decisions, on your computer</span></li>
-        </ul>
-      </div>
-      <div class="plan plus">
-        <h3>Plus</h3>
-        <div><span class="price">$9</span></div>
-        <p class="per">per camera, per month</p>
-        <ul>
-          <li><svg aria-hidden="true"><use href="#i-check"/></svg><span><b>Everything in Core</b></span></li>
-          <li><svg aria-hidden="true"><use href="#i-check"/></svg><span><b>Restricted areas</b>: anyone in an area you draw, such as a back exit or the stock room, always or only while you are closed. Pause an area for 15 minutes while staff work there</span></li>
-          <li><svg aria-hidden="true"><use href="#i-check"/></svg><span><b>After hours</b>: anyone seen while the store is closed</span></li>
-          <li><svg aria-hidden="true"><use href="#i-check"/></svg><span><b>Person down</b>: someone lying on the floor (checked on test images, not yet in a real store)</span></li>
-        </ul>
-      </div>
-    </div>
-    <p class="trial-note">You choose, camera by camera, which ones watch for theft and which also get the Plus detections, and you only pay for those. Change it any time: Seekur shows the price first, and you pay just the difference for the rest of the month. Every new store gets 14 days of Plus free, no card needed. Subscribe before the trial ends and your plan starts that day: you never have to wait for the trial to run out. Several stores on one account are billed together on one invoice, with the total broken down per store. After the trial, live view keeps working; detection needs Core or Plus.</p>
   </div>
 </section>
 
 <section id="specs">
   <div class="wrap">
     <div class="sec-head">
-      <p class="eyebrow">What you need</p>
-      <h2>A computer that can keep up.</h2>
-      <p class="lede">Theft detection checks every camera five times a second, so the processor is what limits how many cameras one computer can watch. Seekur measures your computer the first time you open it and tells you its number.</p>
+      <p class="eyebrow" data-t="sp.eyebrow">What you need</p>
+      <h2 data-t="sp.h2">A computer that can keep up.</h2>
+      <p class="lede" data-t="sp.lede">Seekur checks every watched camera five times a second, so the processor is what limits how many cameras one computer can watch. Seekur measures your computer the first time you open it and tells you its number.</p>
     </div>
     <div class="table-wrap">
       <table class="specs">
-        <thead><tr><th></th><th>Minimum: 1 camera</th><th>Recommended: per camera</th></tr></thead>
+        <thead><tr><th></th><th data-t="sp.min">Minimum: 1 camera</th><th data-t="sp.rec">Recommended: per camera</th></tr></thead>
         <tbody>
-          <tr><td>Processor</td><td>A recent 4-core, 8-thread processor. Our 2018 test laptop (Intel Core i5-8300H) is right at the limit, so aim above it</td><td>About 3 cores of that class for each camera. For example, an 8-core processor for 2 cameras, a 12-core one for 3 or 4</td></tr>
-          <tr><td>Memory</td><td>8 GB</td><td>16 GB, if the computer does other work too</td></tr>
-          <tr><td>Graphics</td><td>Not needed</td><td>Optional, and it can let one computer watch more cameras. Windows: any DirectX 12 graphics chip (NVIDIA, AMD, Intel). Mac: Apple silicon. Linux: an NVIDIA chip with its driver (version 525 or newer) and an optional download of about 2 GB. Seekur tests it on your computer first and only uses it if it gives the same answers as the processor and is clearly faster</td></tr>
-          <tr><td>Disk space</td><td>5 GB free</td><td>10 GB free. Seekur keeps only alert clips, a few MB each</td></tr>
-          <tr><td>Cameras</td><td>IP camera that streams RTSP</td><td>On a wired network, not Wi-Fi</td></tr>
-          <tr><td>System</td><td colspan="2">Windows 10 or 11 (64-bit) · macOS 14 or later on Apple silicon · 64-bit desktop Linux such as Ubuntu 22.04</td></tr>
+          <tr><td data-t="sp.cpu">Processor</td><td data-t="sp.cpu.min">A recent 4-core, 8-thread processor. Our 2018 test laptop (Intel Core i5-8300H) is right at the limit, so aim above it</td><td data-t="sp.cpu.rec">About 3 cores of that class for each camera. For example, an 8-core processor for 2 cameras, a 12-core one for 3 or 4</td></tr>
+          <tr><td data-t="sp.ram">Memory</td><td>8 GB</td><td data-t="sp.ram.rec">16 GB, if the computer does other work too</td></tr>
+          <tr><td data-t="sp.gpu">Graphics</td><td data-t="sp.gpu.min">Not needed</td><td data-t="sp.gpu.rec">Optional, and it can let one computer watch more cameras: any DirectX 12 graphics chip (NVIDIA, AMD, Intel). Seekur tests it on your computer first and only uses it if it gives the same answers as the processor and is clearly faster</td></tr>
+          <tr><td data-t="sp.disk">Disk space</td><td data-t="sp.disk.min">5 GB free</td><td data-t="sp.disk.rec">10 GB free. Seekur keeps only alert clips, a few MB each</td></tr>
+          <tr><td data-t="sp.cam">Cameras</td><td data-t="sp.cam.min">IP camera that streams RTSP</td><td data-t="sp.cam.rec">On a wired network, not Wi-Fi</td></tr>
+          <tr><td data-t="sp.sys">System</td><td colspan="2" data-t="sp.sys.v">Windows 10 or 11, 64-bit. Mac and Linux versions are coming soon.</td></tr>
         </tbody>
       </table>
     </div>
-    <p class="spec-note"><b>How we got these numbers.</b> On a 2018 laptop (4 cores, 8 threads) Seekur completed 5 to 7 theft checks a second in total, depending on what else the computer was doing. One camera needs 5, and Seekur keeps 15% spare, so that laptop sometimes counts as one camera and sometimes as none. Each extra camera needs roughly three more cores of the same kind. We have only measured one computer so far, and none of the graphics options yet on real graphics hardware, so we make no promise about how much faster they are. Treat the table as a guide: the speed test Seekur runs on your computer, for the processor and for each graphics option, is the number to trust.</p>
+    <p class="spec-note" data-t="sp.note"><b>Treat the table as a guide.</b> On a 2018 laptop (4 cores, 8 threads) Seekur managed 5 to 7 checks a second in total, depending on what else the computer was doing. One camera needs 5, and Seekur keeps 15% spare, so that laptop sometimes counts as one camera and sometimes as none. We have measured only a few computers so far: the speed test Seekur runs on yours is the number to trust.</p>
   </div>
 </section>
 
-<section id="download" class="tint" data-release="v0.3.0-beta.3">
+<section id="download" class="tint" data-release="v0.4.0">
   <div class="wrap">
     <div class="sec-head">
-      <p class="eyebrow">Download</p>
-      <h2>A native app for every store computer.</h2>
-      <p class="lede" id="dl-lede">Built for speed on Windows, macOS and Linux. The new app is in development, and downloads open here at launch.</p>
+      <p class="eyebrow" data-t="dl.eyebrow">Download</p>
+      <h2 data-t="dl.h2">Free, for Windows. Mac and Linux soon.</h2>
+      <p class="lede" id="dl-lede" data-t="dl.lede">Seekur is free, with no account to create. The Windows download opens here as soon as it is published.</p>
     </div>
     <div class="dl">
       <div class="os">
         <div class="logo"><img src="assets/windows.svg" alt="Windows" width="56" height="56"></div>
-        <div><h3>Windows</h3><p>Windows 10 and 11, 64-bit.</p>
-          <p class="first-run" hidden>The installer isn't code-signed yet, so Windows may say "Windows protected your PC". Click <b>More info</b>, then <b>Run anyway</b>.</p></div>
-        <a class="btn dl-btn" data-asset="Seekur-Setup.exe" aria-disabled="true">Coming soon</a>
+        <div><h3>Windows</h3><p data-t="dl.win">Windows 10 and 11, 64-bit.</p>
+          <p class="first-run" hidden data-t="dl.win.first">The installer isn’t code-signed yet, so Windows may say “Windows protected your PC”. Click <b>More info</b>, then <b>Run anyway</b>.</p></div>
+        <a class="btn dl-btn" data-asset="Seekur-Setup.exe" aria-disabled="true" data-t="dl.soon">Coming soon</a>
       </div>
       <div class="os">
         <div class="logo"><span class="macos">macOS</span></div>
-        <div><h3>macOS</h3><p>Apple silicon (M1 or newer), macOS 14 or later.</p>
-          <p class="first-run" hidden>Open the file and drag Seekur to Applications. The first time, right-click Seekur and choose <b>Open</b>, because it isn't notarised by Apple yet.</p></div>
-        <a class="btn dl-btn" data-asset="Seekur.dmg" aria-disabled="true">Coming soon</a>
+        <div><h3>macOS</h3><p data-t="dl.mac">Apple silicon (M1 or newer).</p></div>
+        <a class="btn" aria-disabled="true" data-t="dl.soon">Coming soon</a>
       </div>
       <div class="os">
         <div class="logo"><img class="tux" src="assets/tux.svg" alt="Linux" width="57" height="66"></div>
-        <div><h3>Linux</h3><p>64-bit desktop Linux, such as Ubuntu 22.04 or newer.</p>
-          <p class="first-run" hidden>Or install with one command in a terminal:<br><code>curl -fsSL https://hassanali66.github.io/seekur-downloads/install.sh | bash</code></p></div>
-        <a class="btn dl-btn" data-asset="seekur-linux.tar.gz" aria-disabled="true">Coming soon</a>
+        <div><h3>Linux</h3><p data-t="dl.linux">64-bit desktop Linux, such as Ubuntu 22.04 or newer.</p></div>
+        <a class="btn" aria-disabled="true" data-t="dl.soon">Coming soon</a>
       </div>
     </div>
-    <p class="dl-note">You'll need a computer in the store that stays on, and IP cameras that can stream video over the network (RTSP), which almost all can.</p>
+    <p class="dl-note" data-t="dl.note">You’ll need a computer in the store that stays on, and IP cameras that can stream video over the network (RTSP), which almost all can.</p>
   </div>
 </section>
-<script>
-// The release script fills in data-release when a tested build is published; until then the buttons say "Coming soon".
-(function () {
-  var sec = document.getElementById("download"), tag = sec.getAttribute("data-release");
-  if (!tag) return;
-  var base = "https://github.com/HassanAli66/seekur-downloads/releases/download/" + tag + "/";
-  sec.querySelectorAll(".dl-btn").forEach(function (a) {
-    a.href = base + a.getAttribute("data-asset");
-    a.removeAttribute("aria-disabled");
-    a.classList.add("btn-brass", "live");
-    a.textContent = "Download " + a.getAttribute("data-asset").replace("seekur-linux.tar.gz", ".tar.gz").replace("Seekur-Setup", "").replace("Seekur", "");
-  });
-  sec.querySelectorAll(".first-run").forEach(function (p) { p.hidden = false; });
-  document.getElementById("dl-lede").textContent = "Seekur " + tag.replace(/^v/, "") + " for Windows, macOS and Linux. Every new store starts with a free trial.";
-})();
-</script>
 
 <section>
   <div class="wrap">
     <div class="sec-head">
-      <p class="eyebrow">Questions</p>
-      <h2>Good to know.</h2>
+      <p class="eyebrow" data-t="faq.eyebrow">Questions</p>
+      <h2 data-t="faq.h2">Good to know.</h2>
     </div>
     <div class="faq">
-      <details><summary>What does Seekur actually do?</summary><p>It watches your shop cameras for someone hiding an item in a bag or clothing. When it sees something that looks like it, it sends a picture to your phone with two buttons: Confirm theft or Dismiss. Confirm, and an alarm sounds in the shop. It doesn't stop anyone by itself: it tells you quickly so you can.</p></details>
-      <details><summary>Will it catch every shoplifter?</summary><p>No camera system does. On staged footage, the built-in version caught about half of the thefts, and 93% of its alerts were real. Your cameras will differ, and Seekur can only learn from alerts it raises, so a theft it misses teaches it nothing unless you add that clip yourself. Think of it as a second pair of eyes.</p></details>
-      <details><summary>What happens when it gets it wrong?</summary><p>If it raises a false alarm, press Dismiss. The camera remembers it, and with enough of these it learns to stop raising that kind of alarm. If you notice it missed something, you can add the clip yourself and tag it as theft.</p></details>
-      <details><summary>Do I need to be technical to set it up?</summary><p>No. Seekur walks you through four short steps: your account, your computer, a camera, and your phone. The only technical part is the camera's video address, which is in the camera's manual or app, and Seekur explains where to find it. You can try the built-in demo video first, with no camera at all.</p></details>
-      <details><summary>Do I need new cameras?</summary><p>Usually not. Any network camera that can share its video works, and almost all of them can. Seekur doesn't replace your recorder: it sits next to it.</p></details>
-      <details><summary>Do I need to install a Seekur app on my phone?</summary><p>No. Alerts come through free apps you may already have, like ntfy or Telegram, or by email. Seekur shows you how to connect each one, step by step.</p></details>
-      <details><summary>Does video leave my shop?</summary><p>No. Live video is analysed on your computer. Seekur's servers only handle your account, your subscription and the phone Confirm and Dismiss buttons. Alert snapshots go to the phone apps you connect. Seekur keeps the clips of alerts on your computer for 1, 3 or 7 days, as you choose, and a small record of body movement (no video, no images) for up to 90 days so each camera can keep learning.</p></details>
-      <details><summary>Does it recognise faces?</summary><p>No. Seekur reads body movement and bags. It doesn't know who anyone is and doesn't try to.</p></details>
-      <details><summary>How does Seekur learn?</summary><p>Each camera learns from your Confirm and Dismiss decisions on that camera, on your computer, so a phone shop and a café don't confuse each other. Once a camera has about 16 decisions, it tries a new version of itself roughly once a day. It switches only if the new version does better on decisions it hasn't practised on, and without missing more thefts. The switch happens quietly in the background.</p></details>
-      <details><summary>Can I teach it myself?</summary><p>Yes. In Settings, pick a camera and add video clips from it, tagged as theft or as normal. For example, show it staff putting a phone in a pocket and tag that normal. Seekur reads the body movement in each clip, keeps only that (never the video), and starts learning straight away.</p></details>
-      <details><summary>I added a camera next to one that already learned. Does it start from zero?</summary><p>Not unless you want it to. When you add a camera, you can start it from a copy of what another camera learned. It then keeps learning its own view, and Seekur checks the copy actually suits the new view before trusting it.</p></details>
-      <details><summary>What happens to what a camera learned if I remove it?</summary><p>It is kept for 90 days. If you add the camera back, or a replacement, you can choose to take over what it learned. After 90 days it is deleted. You can also delete it sooner in Settings.</p></details>
-      <details><summary>Does it work without internet?</summary><p>Watching and detection run on your computer, so they keep working if the internet drops for a while. Phone alerts do need the internet to reach your phone, and Seekur checks in with its servers now and then about your subscription.</p></details>
-      <details><summary>What computer do I need?</summary><p>See the <a href="#specs">specs table</a>. The first time you open Seekur, it checks your processor, memory and graphics chip, tests which of them can run the detection and how fast, picks the fastest one that passes, and tells you how many cameras your computer can watch. You can change the choice in Settings.</p></details>
-      <details><summary>How many cameras can my computer handle?</summary><p>Checking a camera takes real computing power, five times a second per camera. Seekur measures how fast your computer is while it runs and tells you how many cameras it can watch. It watches that many, in the order you choose, and keeps showing the rest live. If the computer gets busier or freer, it adjusts by itself. When you subscribe, Seekur suggests paying only for the cameras your computer can actually watch.</p></details>
-      <details><summary>Can I use the same computer for other things?</summary><p>Yes, but detection uses a lot of the processor, so a computer that does little else works best. If it gets busy, Seekur notices and watches fewer cameras for a while instead of falling behind.</p></details>
-      <details><summary>Does it use my graphics card?</summary><p>It can. On Windows and Mac, Seekur tests the graphics chip the first time and uses it only if it is clearly faster and gives the same answers. On Linux with an NVIDIA graphics card, it can download some extra files (about 2 GB, with your agreement) to use it. If it ever stops working, Seekur goes back to the processor on its own.</p></details>
-      <details><summary>What if a camera or the computer goes offline?</summary><p>Seekur reconnects to a camera by itself after a drop, and says in the app when one is offline. If the computer restarts, Seekur can start again by itself when you sign in.</p></details>
-      <details><summary>What is the difference between Core and Plus?</summary><p>Core is theft detection with phone alerts and the alarm. Plus adds three extras: anyone in a restricted area you draw on the camera picture, anyone in the shop after closing time, and someone lying on the floor. Core is $6 per camera a month, and the Plus extras add $3 on each camera that uses them ($9 in all). You can mix them: Plus on the stock-room camera, Core on the rest.</p></details>
-      <details><summary>Does Seekur know who is staff?</summary><p>No. Seekur doesn't recognise people, so a restricted area alerts for anyone who stays in it, staff included. That is why each area can be set to be on all the time or only while your shop is closed, and why you can pause an area for 15 minutes while someone works there. Areas work best where nobody should be: a back exit, a stock room after closing, a fenced-off corner.</p></details>
-      <details><summary>Can I pay for only some of my cameras?</summary><p>Yes. Each camera has two switches in Seekur: Watch for theft, and Plus detections. You pay only for the cameras with theft detection on, and the Plus extra only for those that use it. A camera with both switched off still shows live.</p></details>
-      <details><summary>I upgraded my computer in the middle of the month. What do I pay?</summary><p>Switch on theft detection for the extra camera and press Update my plan in Settings. Seekur shows the price before you confirm: it is only the difference for the rest of the current month, not a full month. The new camera starts being watched straight away.</p></details>
-      <details><summary>What if my computer goes to sleep, turns off or loses the internet?</summary><p>Seekur keeps the computer awake while it watches. If the computer stops reporting anyway, our server tells you by Telegram, ntfy or email, and tells you again when it's back. A camera that goes offline, is covered or freezes also gets a message. Detection itself runs on your computer, so a short internet outage doesn't stop it, but phone alerts wait for the connection.</p></details>
-      <details><summary>Can I try it first without alerts going to my phone?</summary><p>Yes. Practice mode saves alerts in the app but sends no phone message and no alarm. Look through them, confirm or dismiss, and the cameras learn. Turn it off when you trust it.</p></details>
-      <details><summary>Can different people get different alerts?</summary><p>Yes. For each phone app you connect, you choose which kinds of alert it gets, when (always, only while the shop is open, or only while it is closed), and whether it includes the picture. For example: you get everything, the manager only gets after-hours alerts, and staff get theft alerts while the shop is open.</p></details>
-      <details><summary>I set it up on one computer. Can I use my account on another one?</summary><p>Yes. On the new computer, choose "I already have an account: sign in" and use your email and password. Your plan comes with it and no new trial starts. If a computer is replaced or lost, you can sign it out of your account in Settings. Several computers can share one subscription: together they can't watch more cameras than you pay for.</p></details>
-      <details><summary>I forgot my password.</summary><p>On the sign-in screen choose "Forgot password?". Seekur emails a 6-digit code to the address on the account; enter it with a new password and you are signed in. You can also sign in with an emailed code instead of the password, and change the password any time in Settings.</p></details>
-      <details><summary>What if I sign up with an email that already has an account?</summary><p>Seekur tells you the account exists and offers to sign you in instead. Nobody can add a store to an account just by typing its email address: signing in needs the password (or a code sent to that address).</p></details>
-      <details><summary>I have more than one store. Do I need more than one account?</summary><p>No. One account can hold any number of stores. Each store has its own cameras and its own 14-day trial, and the whole account is billed on one invoice. Settings shows the total and what each store contributes, line by line. Add a store from Settings, and use it on this computer or on another one.</p></details>
-      <details><summary>Does what my cameras learned follow my account to another computer?</summary><p>Learning stays on the computer where it happened: Seekur never uploads it. To move it, save a camera's learning to a file in Settings, copy the file over (a USB stick works) and import it on the other computer. You can import several files at once, and each one becomes a starting point when you add a camera there. The file holds the learned model and body points only, never video.</p></details>
-      <details><summary>Do I need to know my camera's address?</summary><p>Not always. "Find cameras" looks for cameras on your network and tries the usual video addresses for their brand with the username and password you give it. If yours doesn't announce itself, the camera's manual or app has the address, and Seekur explains where to look.</p></details>
-      <details><summary>How do I get updates and help?</summary><p>Seekur tells you in the app when a new version is out. If something is wrong, Settings has a button that saves a support file with the computer's details and Seekur's log, with no video and no passwords, that you can send to us.</p></details>
-      <details><summary>Is my camera password safe?</summary><p>Camera passwords, email passwords and similar secrets are stored encrypted, with the key kept in your operating system's own key store. They are never sent to Seekur's server.</p></details>
-      <details><summary>Is Seekur available in my language?</summary><p>Not yet: the app and website are in English for now.</p></details>
-      <details><summary>Is there a free trial?</summary><p>Yes. Every new shop gets 14 days of Plus, with everything switched on. If you subscribe before the 14 days are up, your plan starts straight away and the trial ends then. After the trial, live view keeps working, and detection needs Core ($6 per camera a month) or Plus ($9).</p></details>
+      <details><summary data-t="q1">What does Seekur actually do?</summary><p data-t="a1">It watches your shop cameras and points out movements that look like someone hiding an item in a bag or clothing. When it sees one, it sends a picture to your phone so you know where to look. If you confirm the alert in the Seekur app, an alarm sounds in the shop. It doesn’t decide that anyone stole anything, and it doesn’t stop anyone by itself.</p></details>
+      <details><summary data-t="q2">Will it catch every shoplifter?</summary><p data-t="a2">No. No camera system does. Seekur will miss some thefts and flag some harmless movements, and real shops differ a lot: crowds, shelves in the way, cameras high on the ceiling. Think of it as a second pair of eyes that tells you where to look.</p></details>
+      <details><summary data-t="q3">What happens when it gets it wrong?</summary><p data-t="a3">Press Dismiss and nothing happens. If one camera flags too much, lower its sensitivity. Practice mode lets you see how often alerts are worth it before any of them reach your phone.</p></details>
+      <details><summary data-t="q4">Is Seekur free?</summary><p data-t="a4">Yes. There is no subscription, no trial and no account to create. Download it and use it.</p></details>
+      <details><summary data-t="q5">Do I need to be technical to set it up?</summary><p data-t="a5">No. Seekur walks you through four short steps: welcome, your computer, a camera, and your phone. The only technical part is the camera’s video address, and “Find cameras” can often fill it in for you. You can try the built-in demo video first, with no camera at all.</p></details>
+      <details><summary data-t="q6">Do I need new cameras?</summary><p data-t="a6">Usually not. Any network camera that can share its video works, and almost all of them can. Seekur doesn’t replace your recorder: it sits next to it.</p></details>
+      <details><summary data-t="q7">Do I need to install a Seekur app on my phone?</summary><p data-t="a7">No. Alerts come through free apps like ntfy, or by email, Pushover or Discord. Seekur shows you how to connect each one, step by step.</p></details>
+      <details><summary data-t="q8">Does video leave my shop?</summary><p data-t="a8">No. Live video is analysed on your computer. There is no Seekur account and no Seekur server. Alert snapshots go only to the phone apps you connect. Seekur keeps the clips of alerts on your computer for 1, 3 or 7 days, as you choose.</p></details>
+      <details><summary data-t="q9">Does it recognise faces?</summary><p data-t="a9">No. Seekur reads body movement and bags. It doesn’t know who anyone is and doesn’t try to.</p></details>
+      <details><summary data-t="q10">Does it work without internet?</summary><p data-t="a10">Watching runs on your computer, so it keeps working if the internet drops. Phone alerts need the internet to reach your phone. Seekur itself only goes online to check whether a new version is out.</p></details>
+      <details><summary data-t="q11">How many cameras can my computer handle?</summary><p data-t="a11">Checking a camera takes real computing power, five times a second per camera. Seekur measures how fast your computer is while it runs and tells you how many cameras it can watch. It watches that many, in the order you choose, and keeps showing the rest live. If the computer gets busier or freer, it adjusts by itself. See the <a href="#specs">specs table</a>.</p></details>
+      <details><summary data-t="q12">Does it use my graphics card?</summary><p data-t="a12">It can. Seekur tests the graphics chip the first time and uses it only if it is clearly faster and gives the same answers as the processor. If it ever stops working, Seekur goes back to the processor on its own.</p></details>
+      <details><summary data-t="q13">What if a camera or the computer goes offline?</summary><p data-t="a13">Seekur reconnects to a camera by itself after a drop, says in the app when one is offline, and can message your phone. It keeps the computer awake while it watches, and can start again by itself when the computer restarts.</p></details>
+      <details><summary data-t="q14">Does Seekur know who is staff?</summary><p data-t="a14">No. Seekur doesn’t recognise people, so a restricted area alerts for anyone who stays in it, staff included. That is why each area can be on all the time or only while your shop is closed, and why you can pause an area for 15 minutes while someone works there.</p></details>
+      <details><summary data-t="q15">Can I try it first without alerts going to my phone?</summary><p data-t="a15">Yes. Practice mode saves alerts in the app but sends no phone message and sounds no alarm. Look through them, and turn it off when you know how often they are worth it.</p></details>
+      <details><summary data-t="q16">Can different people get different alerts?</summary><p data-t="a16">Yes. For each phone app you connect, you choose which kinds of alert it gets, when (always, only while the shop is open, or only while it is closed), and whether it includes the picture.</p></details>
+      <details><summary data-t="q17">Is my camera password safe?</summary><p data-t="a17">Camera passwords, email passwords and similar secrets are stored encrypted, with the key kept in your operating system’s own key store. They are only used to reach your cameras and the services you connect.</p></details>
+      <details><summary data-t="q18">Is Seekur available in my language?</summary><p data-t="a18">The app and this website are in English, Arabic, Spanish and French. Choose the language at the top of this page, and in the app’s first screen or its Settings.</p></details>
+      <details><summary data-t="q19">Is there a Mac or Linux version?</summary><p data-t="a19">Coming soon. For now, Seekur is available for Windows 10 and 11.</p></details>
+      <details><summary data-t="q20">How do I get updates and help?</summary><p data-t="a20">Seekur tells you in the app when a new version is out. If something is wrong, Settings has a button that saves a support file with the computer’s details and Seekur’s log, with no video and no passwords, that you can give to whoever helps you.</p></details>
     </div>
   </div>
 </section>
@@ -679,11 +511,28 @@ footer a{color:var(--on-green)}
   <div class="wrap">
     <a class="brand" href="#"><svg aria-hidden="true"><use href="#mark"/></svg><span>Seekur</span></a>
     <div>
-      <p>No face recognition · Video stays in your store · A person decides.</p>
-      <p>Windows is a trademark of Microsoft. Tux by Larry Ewing, made with The GIMP. Demo clips from the Shoplifting Dataset (2022), MNNIT Allahabad, CC BY 4.0. <a href="THIRD_PARTY_NOTICES.md">Credits and licences</a>.</p>
+      <p data-t="ft.1">No face recognition · Video stays in your store · A person decides.</p>
+      <p data-t="ft.2">Windows is a trademark of Microsoft. Tux by Larry Ewing, made with The GIMP. <a href="THIRD_PARTY_NOTICES.md">Credits and licences</a>.</p>
     </div>
   </div>
 </footer>
 
+<script>
+// The release script fills in data-release when a tested Windows build is published; until then the button says "Coming soon".
+// Mac and Linux stay "Coming soon".
+function seekurRelease() {
+  var sec = document.getElementById("download"), tag = sec.getAttribute("data-release");
+  if (!tag) return;
+  var t = window.seekurT || function (k, en) { return en; };
+  var a = sec.querySelector(".dl-btn");
+  a.href = "https://github.com/HassanAli66/seekur-downloads/releases/download/" + tag + "/" + a.getAttribute("data-asset");
+  a.removeAttribute("aria-disabled");
+  a.classList.add("btn-brass", "live");
+  a.textContent = t("dl.btn", "Download for Windows");
+  sec.querySelectorAll(".first-run").forEach(function (p) { p.hidden = false; });
+  document.getElementById("dl-lede").textContent = t("dl.ready", "Seekur {v} for Windows. Free, with no account to create.").replace("{v}", tag.replace(/^v/, ""));
+}
+</script>
+<script src="assets/i18n.js"></script>
 </body>
 </html>

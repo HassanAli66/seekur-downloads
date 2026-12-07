@@ -11,7 +11,8 @@ Seekur includes or downloads the following. Thank you to their authors.
 
 ## Training data
 **Shoplifting Dataset (2022) — CV Laboratory MNNIT Allahabad.** Mohd. Aquib Ansari, Dushyant Kumar Singh.
-Mendeley Data, V1, doi:10.17632/r3yjf35hzr.1. Licensed under CC BY 4.0
+Mendeley Data, V1, doi:10.17632/r3yjf35hzr.1.
+Licensed under CC BY 4.0
 (https://creativecommons.org/licenses/by/4.0/). The videos are not redistributed; the concealment model was
 trained on features derived from them.
 
@@ -55,7 +56,7 @@ installed next to them (`ffmpeg\LICENSE.txt`).
 | ONNX Runtime | MIT | https://github.com/microsoft/onnxruntime |
 | YOLOX-s model (people, bags, items) | Apache-2.0 | https://github.com/Megvii-BaseDetection/YOLOX |
 | RTMPose-s model (body points) | Apache-2.0 | https://github.com/open-mmlab/mmpose |
-| BouncyCastle (licence signature check) | MIT | https://www.bouncycastle.org/csharp/ |
+| BouncyCastle (used by MimeKit, for email alerts) | MIT | https://www.bouncycastle.org/csharp/ |
 | MailKit / MimeKit (email alerts) | MIT | https://github.com/jstedfast/MailKit |
 | FFmpeg, run as a separate program (ffmpeg, ffprobe) | LGPL-2.1-or-later | https://ffmpeg.org (Windows/Linux builds: https://github.com/BtbN/FFmpeg-Builds; macOS: built from source without GPL parts). Licence text installed in `ffmpeg/LICENSE.txt` |
 | Demo video (`Demo/demo-store.mp4`) | CC BY 4.0, Shoplifting Dataset (2022), MNNIT Allahabad | https://doi.org/10.17632/r3yjf35hzr.1 |
