@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Seekur · Spot suspicious behavior while it happens</title>
-<meta name="description" content="Seekur watches the cameras you already have and points out movements that look like someone hiding an item, so you know where to look. Free, no account. For Windows.">
+<meta name="description" content="Seekur watches the cameras you already have and points out movements that look like someone hiding an item, so you know where to look. Experimental, no account. For Windows.">
 <meta name="theme-color" content="#0C2B26">
 <link rel="icon" type="image/svg+xml" href="favicon.svg">
 <link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png">
@@ -294,7 +294,7 @@ footer a{color:var(--on-green)}
       <a class="btn btn-brass" href="#download" data-t="hero.cta1">Download for Windows</a>
       <a class="btn btn-line" href="#how" data-t="hero.cta2">See how it works</a>
     </div>
-    <p class="status"><i></i><span data-t="hero.status">FREE · NO ACCOUNT · WINDOWS NOW, MAC AND LINUX COMING SOON</span></p>
+    <p class="status"><i></i><span data-t="hero.status">EXPERIMENTAL · NO ACCOUNT · WINDOWS NOW, MAC AND LINUX COMING SOON</span></p>
 
     <figure class="shot">
       <figcaption data-t="mock.caption">THE SEEKUR APP · ILLUSTRATION, NO REAL FOOTAGE</figcaption>
@@ -311,7 +311,7 @@ footer a{color:var(--on-green)}
           </div>
           <div class="side" aria-hidden="true">
             <h4 data-t="mock.review">Needs review</h4>
-            <div class="al"><div class="th"></div><strong data-t="mock.al.t">Suspicious movement · Aisle 3</strong><p data-t="mock.al.p">Their right hand went into a bag. This movement can look like hiding an item: worth a look.</p><div class="b"><span data-t="mock.confirm">Confirm</span><span data-t="mock.dismiss">Dismiss</span></div></div>
+            <div class="al"><div class="th"></div><strong data-t="mock.al.t">Suspicious movement · Aisle 3</strong><div class="b"><span data-t="mock.confirm">Confirm</span><span data-t="mock.dismiss">Dismiss</span></div></div>
             <div class="al done"><div class="th"></div><strong data-t="mock.done.t">Dismissed · Entrance</strong><p data-t="mock.done.p">Checked by you: nothing there.</p></div>
           </div>
         </div>
@@ -371,7 +371,8 @@ footer a{color:var(--on-green)}
         <ul class="points">
           <li><svg aria-hidden="true"><use href="#i-check"/></svg><span data-t="ph.pt1"><b>Snapshot included.</b> See where to look before you go and check.</span></li>
           <li><svg aria-hidden="true"><use href="#i-check"/></svg><span data-t="ph.pt2"><b>Reach more than one person.</b> Several email addresses or a staff Discord channel, each with the alerts and hours you choose.</span></li>
-          <li><svg aria-hidden="true"><use href="#i-check"/></svg><span data-t="ph.pt3"><b>Alarm on confirm.</b> Confirm an alert in the Seekur app, and the store computer’s speakers or a siren on a smart plug sound.</span></li>
+          <li><svg aria-hidden="true"><use href="#i-check"/></svg><span data-t="ph.pt3"><b>Alarm on confirm.</b> Confirm an alert in the Seekur app, and the store computer’s speakers (the built-in siren or a sound file you choose) or a siren on a smart plug sound.</span></li>
+          <li><svg aria-hidden="true"><use href="#i-check"/></svg><span data-t="ph.pt4"><b>Seen at the till too.</b> When another program is in front, such as the till or accounts, a new alert opens a small card in the corner of the store computer’s screen with the clip, Confirm and Dismiss. Typing isn’t interrupted.</span></li>
         </ul>
       </div>
       <div class="phone" data-t-aria="ph.aria" aria-label="Example phone alert">
@@ -380,7 +381,6 @@ footer a{color:var(--on-green)}
           <div class="note">
             <div class="h"><svg viewBox="0 0 64 64" aria-hidden="true"><rect width="64" height="64" rx="14" fill="#0C2B26"/><use href="#mark" x="8" y="8" width="48" height="48"/></svg>SEEKUR<time data-t="ph.now">now</time></div>
             <strong data-t="ph.n.t">Suspicious movement · Aisle 3</strong>
-            <p data-t="ph.n.p">Their right hand went into a bag. This movement can look like hiding an item: worth a look.</p>
             <div class="thumb" aria-hidden="true"><b></b><b></b><b></b><b></b></div>
             <p class="open" data-t="ph.n.open">Have a look. Confirming it in Seekur sounds the alarm.</p>
           </div>
@@ -447,12 +447,12 @@ footer a{color:var(--on-green)}
   </div>
 </section>
 
-<section id="download" class="tint" data-release="v0.4.0">
+<section id="download" class="tint" data-release="v0.4.3">
   <div class="wrap">
     <div class="sec-head">
       <p class="eyebrow" data-t="dl.eyebrow">Download</p>
-      <h2 data-t="dl.h2">Free, for Windows. Mac and Linux soon.</h2>
-      <p class="lede" id="dl-lede" data-t="dl.lede">Seekur is free, with no account to create. The Windows download opens here as soon as it is published.</p>
+      <h2 data-t="dl.h2">Experimental, for Windows. Mac and Linux soon.</h2>
+      <p class="lede" id="dl-lede" data-t="dl.lede">Seekur is an experimental version, still being developed, with no account to create. The Windows download opens here as soon as it is published.</p>
     </div>
     <div class="dl">
       <div class="os">
@@ -486,7 +486,7 @@ footer a{color:var(--on-green)}
       <details><summary data-t="q1">What does Seekur actually do?</summary><p data-t="a1">It watches your shop cameras and points out movements that look like someone hiding an item in a bag or clothing. When it sees one, it sends a picture to your phone so you know where to look. If you confirm the alert in the Seekur app, an alarm sounds in the shop. It doesn’t decide that anyone stole anything, and it doesn’t stop anyone by itself.</p></details>
       <details><summary data-t="q2">Will it catch every shoplifter?</summary><p data-t="a2">No. No camera system does. Seekur will miss some thefts and flag some harmless movements, and real shops differ a lot: crowds, shelves in the way, cameras high on the ceiling. Think of it as a second pair of eyes that tells you where to look.</p></details>
       <details><summary data-t="q3">What happens when it gets it wrong?</summary><p data-t="a3">Press Dismiss and nothing happens. If one camera flags too much, lower its sensitivity. Practice mode lets you see how often alerts are worth it before any of them reach your phone.</p></details>
-      <details><summary data-t="q4">Is Seekur free?</summary><p data-t="a4">Yes. There is no subscription, no trial and no account to create. Download it and use it.</p></details>
+      <details><summary data-t="q4">Is Seekur finished?</summary><p data-t="a4">Not yet. This is an experimental version, still being developed: features and how they work may change from one update to the next. There is no account to create.</p></details>
       <details><summary data-t="q5">Do I need to be technical to set it up?</summary><p data-t="a5">No. Seekur walks you through four short steps: welcome, your computer, a camera, and your phone. The only technical part is the camera’s video address, and “Find cameras” can often fill it in for you. You can try the built-in demo video first, with no camera at all.</p></details>
       <details><summary data-t="q6">Do I need new cameras?</summary><p data-t="a6">Usually not. Any network camera that can share its video works, and almost all of them can. Seekur doesn’t replace your recorder: it sits next to it.</p></details>
       <details><summary data-t="q7">Do I need to install a Seekur app on my phone?</summary><p data-t="a7">No. Alerts come through free apps like ntfy, or by email, Pushover or Discord. Seekur shows you how to connect each one, step by step.</p></details>
@@ -530,7 +530,7 @@ function seekurRelease() {
   a.classList.add("btn-brass", "live");
   a.textContent = t("dl.btn", "Download for Windows");
   sec.querySelectorAll(".first-run").forEach(function (p) { p.hidden = false; });
-  document.getElementById("dl-lede").textContent = t("dl.ready", "Seekur {v} for Windows. Free, with no account to create.").replace("{v}", tag.replace(/^v/, ""));
+  document.getElementById("dl-lede").textContent = t("dl.ready", "Seekur {v} for Windows. An experimental version, with no account to create.").replace("{v}", tag.replace(/^v/, ""));
 }
 </script>
 <script src="assets/i18n.js"></script>
